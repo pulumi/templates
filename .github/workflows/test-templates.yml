@@ -167,6 +167,11 @@ jobs:
 
       - name: Set up gcloud auth
         uses: google-github-actions/setup-gcloud@v2
+        env:
+          # gcloud 595.0.0 on Windows refuses to run `components install`
+          # non-interactively with its bundled Python. Point at the runner's
+          # system Python instead.
+          CLOUDSDK_PYTHON: python
         with:
           install_components: gke-gcloud-auth-plugin
 
